@@ -29,6 +29,8 @@ public class JwtConfig {
         return new SecretKeySpec(keyBytes,"HmacSHA256");
     }
 
+
+
     @Bean
     public JwtEncoder jwtEncoder(SecretKey jwtSecretKey){
         return new NimbusJwtEncoder(new ImmutableSecret<>(jwtSecretKey));

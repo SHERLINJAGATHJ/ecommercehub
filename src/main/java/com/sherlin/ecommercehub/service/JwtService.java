@@ -31,7 +31,7 @@ public class JwtService {
 
         Instant expiresAt=now.plus(Duration.ofMinutes(expirationMinutes));
 
-        JwtClaimsSet claims=JwtClaimsSet.builder().issuer("ecommercehub").subject(user.getId().toString()).issuedAt(now).expiresAt(expiresAt).build();
+        JwtClaimsSet claims=JwtClaimsSet.builder().issuer("ecommercehub").subject(user.getId().toString()).issuedAt(now).expiresAt(expiresAt).claim("role",user.getRole().name()).build();
 
         JwsHeader header= JwsHeader.with(MacAlgorithm.HS256).build();
 

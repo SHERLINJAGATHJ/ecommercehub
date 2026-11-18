@@ -24,6 +24,14 @@ private String password;
 @Column(nullable=false)
 private LocalDateTime createdAt;
 
+@Enumerated(EnumType.STRING)
+@Column(nullable=false)
+private Role role=Role.CUSTOMER;
+
+public Role getRole(){
+    return role;
+}
+
 protected User(){
 }
 
