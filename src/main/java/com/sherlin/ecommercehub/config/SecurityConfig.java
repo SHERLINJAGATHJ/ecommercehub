@@ -45,11 +45,16 @@ public class SecurityConfig {
                                         "/api/products/*"
                                 ).hasRole("ADMIN")
 
+                        .requestMatchers(
+                                HttpMethod.PATCH,
+                                "/api/orders/*/status"
+                        ).hasRole("ADMIN")
+
+                        .requestMatchers("/api/payments/**")
+                        .hasRole("CUSTOMER")
+
                         .anyRequest().authenticated()
                 )
-
-
-
 
                 .sessionManagement(session->session
                         .sessionCreationPolicy(SessionCreationPolicy.STATELESS)
