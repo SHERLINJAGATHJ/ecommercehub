@@ -1,0 +1,46 @@
+services:
+  db:
+    image: mysql:8.4
+
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Required}
+      MYSQL_DATABASE: ecommercehub
+      MYSQL_USER: ecommercehub_user
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?Required}
+
+    volumes:
+      - mysql-data:/var/lib/mysql
+
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - MYSQL_PWD="$$MYSQL_PASSWORD" mysql -h 127.0.0.1 -u "$$MYSQL_USER" -D "$$MYSQL_DATABASE" -e 'SELECT 1'
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    image: ecommercehub:1.0
+
+    ports:
+      - "127.0.0.1:8080:8080"
+
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://db:3306/ecommercehub
+      SPRING_DATASOURCE_USERNAME: ecommercehub_user
+      DB_PASSWORD: ${MYSQL_PASSWORD:?Required}
+      JWT_SECRET: ${JWT_SECRET:?Required}
+
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  mysql-data:
+    external: true
+    name: ecommercehub-mysql-data
